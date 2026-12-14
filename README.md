@@ -1,4 +1,5 @@
 # EphemeralBox (`ebox`)
+![EphemeralBox Demo](demo.gif)
 
 **Run untrusted binaries and scripts inside disposable, sub-second QEMU micro-VMs with real-time behavioral telemetry.**
 
