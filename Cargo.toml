@@ -1,0 +1,11 @@
+[package]
+name = "ebox"
+version = "0.1.0"
+edition = "2021"
+description = "Ephemeral QEMU-based Security Sandbox with Real-Time Telemetry"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+colored = "2.1"
+anyhow = "1.0"
+ureq = "2.10"

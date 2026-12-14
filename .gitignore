@@ -1,0 +1,6 @@
+/target
+/assets/vmlinuz
+/assets/initramfs.img
+*.tar
+*.qcow2
+test_sample.sh
