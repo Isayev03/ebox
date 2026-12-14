@@ -4,6 +4,15 @@ export PATH=/bin:/sbin:/usr/bin:/usr/sbin
 mkdir -p /sandbox /tmp/overlay
 cd /sandbox
 
+# Configure virtual NIC if --net monitor is enabled
+if [ -d /sys/class/net/eth0 ]; then
+    ip link set lo up 2>/dev/null || true
+    ip link set eth0 up 2>/dev/null || true
+    ip addr add 10.0.2.15/24 dev eth0 2>/dev/null || true
+    ip route add default via 10.0.2.2 2>/dev/null || true
+    echo "nameserver 10.0.2.3" > /etc/resolv.conf
+fi
+
 echo "[EBOX_READY]"
 
 # Extract injected payload from /dev/vda
@@ -60,7 +69,7 @@ echo "[TELEMETRY][EXEC] Starting execution..."
 echo "--- PAYLOAD STDOUT/STDERR ---"
 
 case "$TARGET" in
-    *.py) python3 "/sandbox/$TARGET" 2>&1 \vert{}\vert{} sh "/sandbox/$TARGET" 2>&1 ;;
+    *.py) python3 "/sandbox/$TARGET" 2>&1 || sh "/sandbox/$TARGET" 2>&1 ;;
     *.sh) sh "/sandbox/$TARGET" 2>&1 ;;
     *)    "/sandbox/$TARGET" 2>&1 ;;
 esac
@@ -74,7 +83,7 @@ kill $WATCHER_PID 2>/dev/null || true
 find /sandbox /tmp /etc -maxdepth 3 2>/dev/null | sort > /tmp/.fs_after
 awk 'NR==FNR{a[$0];next} !($0 in a)' /tmp/.fs_before /tmp/.fs_after | while read newfile; do
     case "$newfile" in
-        /tmp/.fs_before|/tmp/.fs_after|/tmp/.seen_procs) ;;
+        /tmp/.fs_before|/tmp/.fs_after|/tmp/.seen_procs|/etc/resolv.conf) ;;
         *) echo "[TELEMETRY][FS_CREATED] $newfile" ;;
     esac
 done

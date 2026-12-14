@@ -11,8 +11,9 @@
 - **Hardware-Level Isolation:** Executes payloads inside an independent QEMU micro-VM rather than weak user-space containers.
 - **Zero-Persistence RAM Disk:** Runs entirely in volatile memory (`initramfs`). When execution ends, the VM is wiped instantly.
 - **Air-Gapped by Default:** Network interfaces are completely disabled (`-nic none`) unless `--net monitor` is explicitly passed.
-- **Real-Time Telemetry Stream:** Captures spawned processes (`[PROC]`), dropped/modified files (`[FILE]`), and TCP socket activity (`[NET]`) live over serial console.
-- **Zero-Dependency Payload Injection:** Packs target files into an in-memory POSIX TAR block device without external ISO tools.
+- **Live Telemetry & DNS Extraction:** Captures spawned processes (`[PROC]`), dropped/modified files (`[FILE]`), socket states (`[NET]`), and queried DNS domains (`[DNS]`) from QEMU packet dumps.
+- **Watchdog Timeout Protection:** Enforces strict execution time limits (`--timeout`) to terminate infinite loops or stall tactics automatically.
+- **Structured JSON Reports:** Exports full triage telemetry via `--json` for automated security pipelines.
 
 ---
 
